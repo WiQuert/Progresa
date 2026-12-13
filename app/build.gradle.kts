@@ -42,6 +42,7 @@ dependencies {
     ksp(libs.room3.compiler)
     implementation(libs.koin.android)
     implementation(libs.koin.compose)
+    implementation(libs.navigation.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

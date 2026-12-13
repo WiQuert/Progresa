@@ -1,57 +1,96 @@
 package com.wiquert.progresa.ui.student_list
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun StudentListScreen(
+    onAddClick: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: StudentListViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    when (val state = uiState) {
-        is StudentListUiState.Loading -> {
-            Box(modifier = modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
-            }
-        }
-        is StudentListUiState.Success -> {
-            if (state.students.isEmpty()) {
-                Box(
-                    modifier = modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(text = "Учеников пока нет")
+    Column(modifier = modifier.fillMaxSize()) {
+
+        // Шапка с добавлением ученика
+        StudentListHeader(onAddClick = onAddClick)
+        Box(Modifier.weight(1f)) {
+
+            // Состояния загрузки экрана
+            when (val state = uiState) {
+                is StudentListUiState.Loading -> {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator()
+                    }
                 }
-            }
-            else
-            {
-                LazyColumn(modifier = modifier.fillMaxSize()) {
-                    items(state.students) {
-                        student -> Text(student.name)
+
+                is StudentListUiState.Success -> {
+                    if (state.students.isEmpty()) {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(text = "Учеников пока нет")
+                        }
+                    } else {
+                        LazyColumn(modifier = Modifier.fillMaxSize()) {
+                            items(state.students) { student ->
+                                Text(student.name)
+                            }
+                        }
+                    }
+                }
+
+                is StudentListUiState.Error -> {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(state.message)
                     }
                 }
             }
         }
-        is StudentListUiState.Error   -> {
-            Box(
-                modifier = modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(state.message)
-            }
+    }
+}
+
+//Шапка
+@Composable
+private fun StudentListHeader(
+    onAddClick : () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth().padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text("Ученики", style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.weight(1f))
+        IconButton(onClick = onAddClick) {
+            Text("+")
         }
     }
+
 }
