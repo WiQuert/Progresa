@@ -20,4 +20,7 @@ interface StudentDao {
 
     @Query("SELECT * FROM students ORDER BY name ASC")
     fun getAllStudents() : Flow<List<StudentEntity>>
+
+    @Query("SELECT * FROM students WHERE id = :id")
+    fun getStudentById(id: Int): Flow<StudentEntity?>
 }
