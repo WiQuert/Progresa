@@ -1,5 +1,6 @@
 package com.wiquert.progresa.ui.student.list
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,6 +25,7 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun StudentListScreen(
     onAddClick: () -> Unit,
+    onStudentClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: StudentListViewModel = koinViewModel()
 ) {
@@ -56,8 +58,14 @@ fun StudentListScreen(
                         }
                     } else {
                         LazyColumn(modifier = Modifier.fillMaxSize()) {
-                            items(state.students) { student ->
-                                Text(student.name)
+                            items(state.students, key = { it.id }) { student ->
+                                Text(
+                                    text = student.name,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable { onStudentClick(student.id) }
+                                        .padding(16.dp)
+                                )
                             }
                         }
                     }
