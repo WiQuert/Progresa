@@ -1,4 +1,4 @@
-package com.wiquert.progresa.ui.student_form
+package com.wiquert.progresa.ui.student.form
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

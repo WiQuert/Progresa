@@ -12,8 +12,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.wiquert.progresa.ui.navigation.NavigationDestinations
-import com.wiquert.progresa.ui.student_form.StudentFormScreen
-import com.wiquert.progresa.ui.student_list.StudentListScreen
+import com.wiquert.progresa.ui.student.form.StudentFormScreen
+import com.wiquert.progresa.ui.student.list.StudentListScreen
 import com.wiquert.progresa.ui.theme.ProgresaTheme
 
 class MainActivity : ComponentActivity() {

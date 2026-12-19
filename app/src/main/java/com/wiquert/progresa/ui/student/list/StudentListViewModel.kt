@@ -1,4 +1,4 @@
-package com.wiquert.progresa.ui.student_list
+package com.wiquert.progresa.ui.student.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

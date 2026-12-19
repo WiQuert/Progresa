@@ -1,4 +1,4 @@
-package com.wiquert.progresa.ui.student_list
+package com.wiquert.progresa.ui.student.list
 
 import com.wiquert.progresa.data.StudentEntity
 

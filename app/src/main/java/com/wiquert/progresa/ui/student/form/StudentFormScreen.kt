@@ -1,4 +1,4 @@
-package com.wiquert.progresa.ui.student_form
+package com.wiquert.progresa.ui.student.form
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

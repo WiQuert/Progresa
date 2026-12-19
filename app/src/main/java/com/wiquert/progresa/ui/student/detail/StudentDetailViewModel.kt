@@ -1,4 +1,4 @@
-package com.wiquert.progresa.ui.student_detail
+package com.wiquert.progresa.ui.student.detail
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
